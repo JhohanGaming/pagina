@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cyberpunk 2077 - Polanco Gamer</title>
+    <link rel="stylesheet" href="../css/styles.css">
+    <link rel="stylesheet" href="../css/game-images.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navbar para página de juego -->
+    <nav class="navbar-game">
+        <div class="nav-container">
+            <a href="../index.html" class="back-btn">
+                <i class="fas fa-arrow-left"></i>
+                <span>Volver</span>
+            </a>
+            <div class="game-nav-title">Cyberpunk 2077</div>
+            <a href="../categorias.html" class="back-btn">
+                <i class="fas fa-th-large"></i>
+                <span>Categorías</span>
+            </a>
+        </div>
+    </nav>
+
+    <!-- Contenido del juego -->
+    <section class="game-page">
+        <div class="container">
+            <div class="game-header">
+                <div class="game-main-image">
+                    <div class="game-cyberpunk" style="width: 100%; height: 500px;"></div>
+                </div>
+                <div class="game-details">
+                    <h1>Cyberpunk 2077</h1>
+                    <div class="game-meta">
+                        <span class="game-rating">9.0 ⭐</span>
+                        <span class="game-genre">RPG</span>
+                        <span class="game-genre">Acción</span>
+                    </div>
+                    <p class="game-description">
+                        Cyberpunk 2077 es un juego de rol de acción en mundo abierto ambientado en Night City, 
+                        una megalópolis obsesionada con el poder, el glamour y la modificación corporal. 
+                        Asumes el papel de V, un mercenario outlaw en busca de un implante único que es la clave 
+                        para lograr la inmortalidad.
+                    </p>
+                    <div class="game-actions">
+                        <a href="#" class="action-btn btn-play">
+                            <i class="fas fa-play"></i>
+                            Jugar Ahora
+                        </a>
+                        <a href="../categorias.html" class="action-btn btn-back">
+                            <i class="fas fa-gamepad"></i>
+                            Más Juegos
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="game-features">
+                <h3>Características Principales</h3>
+                <ul class="features-list">
+                    <li>Mundo abierto masivo y detallado</li>
+                    <li>Sistema de personalización profundo</li>
+                    <li>Historia ramificada con múltiples finales</li>
+                    <li>Combate cuerpo a cuerpo y a distancia</li>
+                    <li>Sistema de hacking y ciberimplantes</li>
+                    <li>Gráficos de última generación</li>
+                    <li>Banda sonora inmersiva</li>
+                    <li>Modo foto avanzado</li>
+                </ul>
+            </div>
+
+            <div class="system-requirements">
+                <h3>Requisitos del Sistema</h3>
+                <div class="requirements-grid">
+                    <div class="requirement-item">
+                        <h4>Mínimos</h4>
+                        <ul>
+                            <li>SO: Windows 10 64-bit</li>
+                            <li>Procesador: Intel Core i5-3570K</li>
+                            <li>Memoria: 8 GB RAM</li>
+                            <li>Gráficos: NVIDIA GeForce GTX 970</li>
+                            <li>DirectX: Versión 12</li>
+                            <li>Almacenamiento: 70 GB disponibles</li>
+                        </ul>
+                    </div>
+                    <div class="requirement-item">
+                        <h4>Recomendados</h4>
+                        <ul>
+                            <li>SO: Windows 10 64-bit</li>
+                            <li>Procesador: Intel Core i7-4790</li>
+                            <li>Memoria: 16 GB RAM</li>
+                            <li>Gráficos: NVIDIA GeForce GTX 1060 6GB</li>
+                            <li>DirectX: Versión 12</li>
+                            <li>Almacenamiento: 70 GB SSD</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <div class="footer-logo">
+                    <i class="fas fa-gamepad"></i>
+                    <span>Polanco Gamer</span>
+                </div>
+                <p>&copy; 2026 Polanco Gamer. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../js/scripts.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            if (window.PolancoGamer && window.PolancoGamer.initializeGamePage) {
+                window.PolancoGamer.initializeGamePage();
+            }
+        });
+    </script>
+</body>
+</html>

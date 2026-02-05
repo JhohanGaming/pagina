@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self' 'unsafe-inline' 'unsafe-eval' data:; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com; img-src 'self' data: https://images.unsplash.com https://via.placeholder.com; font-src 'self' https://cdnjs.cloudflare.com; connect-src 'self' https://www.epicgames.com https://www.ea.com https://store.steampowered.com https://www.gog.com https://store.rockstargames.com https://www.minecraft.net https://amongus.com;">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta http-equiv="X-Frame-Options" content="DENY">
+    <meta http-equiv="X-XSS-Protection" content="1; mode=block">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <title>Polanco Gamer - Tu Mundo de Videojuegos</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/game-images.css">
+    <link rel="stylesheet" href="css/modal.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" crossorigin="anonymous">
+    <link rel="preconnect" href="https://images.unsplash.com">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com">
+</head>
+<body>
+    <!-- Navbar Principal -->
+    <nav class="navbar-main">
+        <div class="nav-container">
+            <div class="logo">
+                <i class="fas fa-gamepad"></i>
+                <span>Polanco Gamer</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="#inicio" class="nav-link active">Inicio</a></li>
+                <li><a href="categorias.html" class="nav-link">Categorías</a></li>
+                <li><a href="#destacados" class="nav-link">Destacados</a></li>
+                <li><a href="#novedades" class="nav-link">Novedades</a></li>
+                <li><a href="#contacto" class="nav-link">Contacto</a></li>
+            </ul>
+            <div class="nav-toggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Sección Héroe con Banner Animado -->
+    <section id="inicio" class="hero-section">
+        <div class="hero-banner">
+            <div class="hero-content">
+                <h1 class="hero-title animate-text">Bienvenido a Polanco Gamer</h1>
+                <p class="hero-subtitle animate-text">Descubre los mejores videojuegos del universo</p>
+                <div class="hero-buttons animate-text">
+                    <a href="categorias.html" class="btn-primary">Explorar Juegos</a>
+                    <a href="#destacados" class="btn-secondary">Ver Destacados</a>
+                </div>
+            </div>
+            <div class="hero-particles">
+                <div class="particle"></div>
+                <div class="particle"></div>
+                <div class="particle"></div>
+                <div class="particle"></div>
+                <div class="particle"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Barra de Búsqueda -->
+    <section class="search-section">
+        <div class="search-container">
+            <div class="search-box">
+                <input type="text" id="searchInput" placeholder="Buscar juegos por nombre...">
+                <button class="search-btn" onclick="searchGames()">
+                    <i class="fas fa-search"></i>
+                </button>
+            </div>
+            <div id="searchResults" class="search-results"></div>
+        </div>
+    </section>
+
+    <!-- Categorías Principales -->
+    <section class="categories-preview">
+        <div class="container">
+            <h2 class="section-title">Explora por Categorías</h2>
+            <div class="categories-grid">
+                <div class="category-card" onclick="window.location.href='categorias.html#accion'">
+                    <div class="category-icon">
+                        <i class="fas fa-fist-raised"></i>
+                    </div>
+                    <h3>Acción</h3>
+                    <p>Adrenalina pura</p>
+                </div>
+                <div class="category-card" onclick="window.location.href='categorias.html#aventura'">
+                    <div class="category-icon">
+                        <i class="fas fa-compass"></i>
+                    </div>
+                    <h3>Aventura</h3>
+                    <p>Explora mundos nuevos</p>
+                </div>
+                <div class="category-card" onclick="window.location.href='categorias.html#deportes'">
+                    <div class="category-icon">
+                        <i class="fas fa-football-ball"></i>
+                    </div>
+                    <h3>Deportes</h3>
+                    <p>Competición intensa</p>
+                </div>
+                <div class="category-card" onclick="window.location.href='categorias.html#carreras'">
+                    <div class="category-icon">
+                        <i class="fas fa-car"></i>
+                    </div>
+                    <h3>Carreras</h3>
+                    <p>Velocidad máxima</p>
+                </div>
+                <div class="category-card" onclick="window.location.href='categorias.html#terror'">
+                    <div class="category-icon">
+                        <i class="fas fa-ghost"></i>
+                    </div>
+                    <h3>Terror</h3>
+                    <p>Sustos garantizados</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Juegos Destacados -->
+    <section id="destacados" class="featured-games">
+        <div class="container">
+            <h2 class="section-title">Juegos Destacados</h2>
+            <div class="games-grid">
+                <div class="game-card featured" onclick="openGameModal('cyberpunk2077')">
+                    <div class="game-image">
+                        <div class="game-cyberpunk" style="width: 100%; height: 100%;"></div>
+                        <div class="game-overlay">
+                            <span class="game-rating">9.0</span>
+                        </div>
+                    </div>
+                    <div class="game-info">
+                        <h3>Cyberpunk 2077</h3>
+                        <p>Aventura en un futuro distópico</p>
+                        <div class="game-tags">
+                            <span class="tag">RPG</span>
+                            <span class="tag">Acción</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="game-card featured" onclick="openGameModal('fifa24')">
+                    <div class="game-image">
+                        <div class="game-fifa" style="width: 100%; height: 100%;"></div>
+                        <div class="game-overlay">
+                            <span class="game-rating">8.5</span>
+                        </div>
+                    </div>
+                    <div class="game-info">
+                        <h3>FIFA 24</h3>
+                        <p>El fútbol más realista</p>
+                        <div class="game-tags">
+                            <span class="tag">Deportes</span>
+                            <span class="tag">Simulación</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="game-card featured" onclick="openGameModal('resident8')">
+                    <div class="game-image">
+                        <div class="game-resident" style="width: 100%; height: 100%;"></div>
+                        <div class="game-overlay">
+                            <span class="game-rating">9.2</span>
+                        </div>
+                    </div>
+                    <div class="game-info">
+                        <h3>Resident Evil 8</h3>
+                        <p>Terror sobrenatural</p>
+                        <div class="game-tags">
+                            <span class="tag">Terror</span>
+                            <span class="tag">Supervivencia</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="game-card featured" onclick="openGameModal('minecraft')">
+                    <div class="game-image">
+                        <div class="game-minecraft" style="width: 100%; height: 100%;"></div>
+                        <div class="game-overlay">
+                            <span class="game-rating">9.3</span>
+                        </div>
+                    </div>
+                    <div class="game-info">
+                        <h3>Minecraft</h3>
+                        <p>Construcción y aventura infinita</p>
+                        <div class="game-tags">
+                            <span class="tag">Sandbox</span>
+                            <span class="tag">Supervivencia</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="game-card featured" onclick="openGameModal('gta5')">
+                    <div class="game-image">
+                        <div class="game-gta5" style="width: 100%; height: 100%;"></div>
+                        <div class="game-overlay">
+                            <span class="game-rating">9.5</span>
+                        </div>
+                    </div>
+                    <div class="game-info">
+                        <h3>Grand Theft Auto V</h3>
+                        <p>Mundo abierto criminal</p>
+                        <div class="game-tags">
+                            <span class="tag">Acción</span>
+                            <span class="tag">Mundo Abierto</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="game-card featured" onclick="openGameModal('amongus')">
+                    <div class="game-image">
+                        <div class="game-amongus" style="width: 100%; height: 100%;"></div>
+                        <div class="game-overlay">
+                            <span class="game-rating">8.0</span>
+                        </div>
+                    </div>
+                    <div class="game-info">
+                        <h3>Among Us</h3>
+                        <p>Traición en el espacio</p>
+                        <div class="game-tags">
+                            <span class="tag">Multijugador</span>
+                            <span class="tag">Social</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="game-card featured" onclick="openGameModal('fortnite')">
+                    <div class="game-image">
+                        <div class="game-fortnite" style="width: 100%; height: 100%;"></div>
+                        <div class="game-overlay">
+                            <span class="game-rating">7.5</span>
+                        </div>
+                    </div>
+                    <div class="game-info">
+                        <h3>Fortnite</h3>
+                        <p>Battle Royale con construcción</p>
+                        <div class="game-tags">
+                            <span class="tag">Battle Royale</span>
+                            <span class="tag">Gratis</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="game-card featured" onclick="openGameModal('apex')">
+                    <div class="game-image">
+                        <div class="game-apex" style="width: 100%; height: 100%;"></div>
+                        <div class="game-overlay">
+                            <span class="game-rating">8.3</span>
+                        </div>
+                    </div>
+                    <div class="game-info">
+                        <h3>Apex Legends</h3>
+                        <p>Batalla real de héroes</p>
+                        <div class="game-tags">
+                            <span class="tag">Battle Royale</span>
+                            <span class="tag">Heroes</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Novedades -->
+    <section id="novedades" class="new-games">
+        <div class="container">
+            <h2 class="section-title">Últimas Novedades</h2>
+            <div class="news-grid">
+                <article class="news-card">
+                    <div class="news-image">
+                        <img src="https://via.placeholder.com/400x250/6B46C1/FFFFFF?text=Nueva+Actualización" alt="Novedad">
+                    </div>
+                    <div class="news-content">
+                        <span class="news-date">Hace 2 días</span>
+                        <h3>Nueva expansión para Cyberpunk 2077</h3>
+                        <p>Descubre las nuevas misiones y contenido adicional...</p>
+                        <a href="#" class="read-more">Leer más</a>
+                    </div>
+                </article>
+                <article class="news-card">
+                    <div class="news-image">
+                        <img src="https://via.placeholder.com/400x250/3B82F6/FFFFFF?text=Torneo+Online" alt="Torneo">
+                    </div>
+                    <div class="news-content">
+                        <span class="news-date">Hace 5 días</span>
+                        <h3>Torneo online de FIFA 24</h3>
+                        <p>Participa y gana increíbles premios en nuestro torneo semanal...</p>
+                        <a href="#" class="read-more">Leer más</a>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contacto" class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <div class="footer-logo">
+                    <i class="fas fa-gamepad"></i>
+                    <span>Polanco Gamer</span>
+                </div>
+                <p>Tu destino definitivo para los mejores videojuegos del mercado.</p>
+                <div class="social-links">
+                    <a href="#" class="social-link"><i class="fab fa-facebook"></i></a>
+                    <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+                    <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+                    <a href="#" class="social-link"><i class="fab fa-youtube"></i></a>
+                    <a href="#" class="social-link"><i class="fab fa-twitch"></i></a>
+                </div>
+            </div>
+            <div class="footer-section">
+                <h4>Enlaces Rápidos</h4>
+                <ul>
+                    <li><a href="#inicio">Inicio</a></li>
+                    <li><a href="categorias.html">Categorías</a></li>
+                    <li><a href="#destacados">Destacados</a></li>
+                    <li><a href="#novedades">Novedades</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Categorías</h4>
+                <ul>
+                    <li><a href="categorias.html#accion">Acción</a></li>
+                    <li><a href="categorias.html#aventura">Aventura</a></li>
+                    <li><a href="categorias.html#deportes">Deportes</a></li>
+                    <li><a href="categorias.html#carreras">Carreras</a></li>
+                    <li><a href="categorias.html#terror">Terror</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Contacto</h4>
+                <ul class="contact-info">
+                    <li><i class="fas fa-envelope"></i> jhohanponz@gmail.com</li>
+                    <li><i class="fas fa-phone"></i> 829-539-6046</li>
+                    <li><i class="fas fa-map-marker-alt"></i> Ciudad Gamer, Mundo Virtual</li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Creador</h4>
+                <div class="creator-info">
+                    <p><i class="fas fa-code"></i> Desarrollado por: <strong>Jhohan_Gamer</strong></p>
+                    <p><i class="fas fa-heart"></i> Hecho con ❤️ para la comunidad gamer</p>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Polanco Gamer. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <!-- Modal de Información del Juego -->
+    <div class="modal-overlay" id="gameModal">
+        <div class="modal-container">
+            <div class="modal-header">
+                <div class="modal-game-image" id="modalGameImage"></div>
+                <button class="modal-close" onclick="closeGameModal()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-content">
+                <h2 class="modal-title" id="modalTitle"></h2>
+                <div class="modal-meta" id="modalMeta"></div>
+                <p class="modal-description" id="modalDescription"></p>
+                
+                <div class="modal-section">
+                    <h3><i class="fas fa-star"></i> Características Principales</h3>
+                    <ul class="modal-features" id="modalFeatures"></ul>
+                </div>
+                
+                <div class="modal-section">
+                    <h3><i class="fas fa-desktop"></i> Requisitos del Sistema</h3>
+                    <div class="requirements-grid" id="modalRequirements"></div>
+                </div>
+                
+                <div class="modal-actions">
+                    <button class="modal-btn btn-download" onclick="downloadGame()">
+                        <i class="fas fa-download"></i>
+                        Descargar Juego
+                    </button>
+                    <button class="modal-btn btn-trailer" onclick="watchTrailer()">
+                        <i class="fas fa-play"></i>
+                        Ver Tráiler
+                    </button>
+                    <button class="modal-btn btn-wishlist" onclick="addToWishlist()">
+                        <i class="fas fa-heart"></i>
+                        Añadir a Lista
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/scripts.js"></script>
+</body>
+</html>
